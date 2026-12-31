@@ -26,3 +26,8 @@ This repository accompanies the FD4D study and contains analysis code, figure-ge
 
 The analysis scripts may depend on the acquisition configuration, file organization, and experimental parameters described in the accompanying manuscript.
 
+## Figure notebooks
+
+- `Fig1F/Fig1f.ipynb`: sequential stimulation traces and correlation heatmap.
+- `Fig3/Fig3.ipynb`: 4 Hz sinusoidal versus pulsed stimulation of PL/mPFC across increasing power.
+
