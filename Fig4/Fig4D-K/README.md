@@ -1,15 +1,15 @@
 # Figure 4D–K. Novel-object investigation
 
-This notebook starts from four raw NOR recordings and draws Figure 4D–K one panel per cell.
+`Fig4D-K.ipynb` starts from four raw NOR recordings and draws Figure 4D–K. Panels D–I each have their own cell, and panels J and K are drawn together in one cell.
 
 ## Recordings
 
-| File | Role |
-| --- | --- |
-| `data/20240730-5-D-5377-1NOVEL_data.xlsx` | trial averages and heatmaps |
-| `data/20240730-6-D-5375-1NOVEL_data.xlsx` | trial averages and panel D example |
-| `data/20240801-4-A-SS-1NOVEL_data.xlsx` | trial averages and heatmaps |
-| `data/20240801-8-C-MLS-1NOVEL_data.xlsx` | trial averages and heatmaps |
+| Mouse | File | Role |
+| --- | --- | --- |
+| M1 | `data/20240730-5-D-5377-1NOVEL_data.xlsx` | trial averages and heatmaps |
+| M2 | `data/20240730-6-D-5375-1NOVEL_data.xlsx` | trial averages, heatmaps and panel D example |
+| M3 | `data/20240801-4-A-SS-1NOVEL_data.xlsx` | trial averages and heatmaps |
+| M4 | `data/20240801-8-C-MLS-1NOVEL_data.xlsx` | trial averages and heatmaps |
 
 Each workbook contains the 405/473 nm traces, the behavior table and the channel offsets. The channel named `mPFC` is plotted as PL. Familiar is `Investigating OLD 1`. Novel is `Investigating NOVEL`.
 
@@ -19,11 +19,11 @@ Each workbook contains the 405/473 nm traces, the behavior table and the channel
 
 - **D.** Example PL and BNST ΔF/F from `20240730-6-D-5375` during the first 200 s. Familiar bouts are purple and Novel bouts are yellow.
 - **E.** Mean ± SEM Novel z-scored ΔF/F from 5 s before onset to 15 s after onset.
-- **F.** Novel trial heatmaps. Trials are not sorted; bouts from the same mouse are shown together.
+- **F.** Novel trial heatmaps for PL and BNST. Trials are not sorted; bouts from the same mouse are shown together and labeled M1–M4.
 - **G.** Novel mean z-scored ΔF/F in Pre (−5 to 0 s), Novel (0 to 3 s) and Post (5 to 15 s).
 - **H.** PL rise time, Familiar versus Novel.
 - **I.** BNST rise time, Familiar versus Novel.
-- **J.** PL$^{BLA}$ and BNST$^{BLA}$ lag histogram.
+- **J.** PL–BNST lag distribution, with dashed lines marking the mean lag.
 - **K.** PL–BNST lag, Familiar versus Novel.
 
 ## Preprocessing
@@ -32,7 +32,7 @@ The notebook imports `Multi_fiber_data_processing.py` from `../../preprocessing 
 
 1. Replace zeros with the median of a ±4-sample neighborhood.
 2. Resample each channel onto a uniform time base.
-3. Remove baseline drift with airPLS (`λ = 10^12`, polynomial order 2, 15 iterations).
+3. Remove baseline drift with airPLS (`λ = 10^13`, polynomial order 2, 15 iterations).
 4. Correct the 473 nm trace by linear regression against the 405 nm trace.
 5. Low-pass filter the corrected trace at 0.1 cycles/sample.
 6. Compute `ΔF/F = (F − F0) / (F0 − offset)`, where `F0` is the 6000-sample sliding mean.
@@ -60,7 +60,8 @@ python -m nbconvert --to notebook --execute --inplace Fig4D-K.ipynb
 
 ## Outputs
 
-- `Fig4DK_results/Fig4D.png/.pdf` through `Fig4DK_results/Fig4K.png/.pdf`
+- `Fig4DK_results/Fig4D.png/.pdf` through `Fig4DK_results/Fig4I.png/.pdf`
+- `Fig4DK_results/Fig4JK_lag_comparison.png/.pdf`
 - `Fig4DK_results/Fig4E_novel_mean_sem.csv`
 - `Fig4DK_results/Fig4F_novel_heatmap_order.csv`
 - `Fig4DK_results/Fig4G_novel_phase_mean.csv`
@@ -68,9 +69,4 @@ python -m nbconvert --to notebook --execute --inplace Fig4D-K.ipynb
 - `Fig4DK_results/Fig4I_BNST_rise_time.csv`
 - `Fig4DK_results/Fig4JK_lag.csv`
 - `Fig4DK_results/Fig4JK_lag_summary.csv`
-- `Fig4DK_results/Fig4K_lag.csv`
-- `Fig4DK_results/Fig4JK_cross_correlation.png/.pdf`
-- `Fig4DK_results/Fig4JK_cross_correlation.csv`
-- `Fig4DK_results/Fig4JK_cross_correlation_comparison.png/.pdf`
-- `Fig4DK_results/Fig4JK_lag_comparison.png/.pdf`
 - `Fig4DK_results/figure_trials_zscore.npz`

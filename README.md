@@ -22,12 +22,48 @@ FD4D measurements in this study are based on population-level calcium fluorescen
 
 ## Repository
 
-This repository accompanies the FD4D study and contains analysis code, figure-generation scripts, and supporting materials for optical validation, calcium dynamics, inter-regional correlations, response timing, and behavior-linked stimulation experiments.
+This repository accompanies the FD4D study and contains multi-fiber photometry preprocessing code, figure-generation notebooks, and the corresponding raw recordings. The notebooks cover calcium dynamics, inter-regional correlations, and response timing.
 
 The analysis scripts may depend on the acquisition configuration, file organization, and experimental parameters described in the accompanying manuscript.
 
+## Repository structure
+
+```text
+preprocessing code/   Shared multi-fiber photometry preprocessing modules
+Fig1F/                Figure 1F notebook and raw recording
+Fig3/                 Figure 3 notebooks, raw recordings and README
+Fig4/Fig4D-K/         Figure 4D–K notebook, raw recordings and README
+```
+
+## Preprocessing code
+
+- `preprocessing code/Multi_fiber_data_processing.py`: zero filling, resampling, baseline removal, 405 nm regression, low-pass filtering and ΔF/F calculation.
+- `preprocessing code/airPLS_module.py`: airPLS baseline correction.
+
+All notebooks import these modules through relative paths, so keep the folder layout unchanged.
+
 ## Figure notebooks
 
-- `Fig1F/Fig1f.ipynb`: sequential stimulation traces and correlation heatmap.
-- `Fig3/Fig3.ipynb`: 4 Hz sinusoidal versus pulsed stimulation of PL/mPFC across increasing power.
+- [`Fig1F/Fig1f.ipynb`](Fig1F/Fig1f.ipynb): sequential stimulation traces across seven recorded regions and the stimulation-period correlation heatmap. Data: `Fig1F/20221118-7_Fig1f.xlsx`.
+- [`Fig3/Fig3A-C.ipynb`](Fig3/Fig3A-C.ipynb): 4 Hz sinusoidal versus pulsed stimulation of PL/mPFC across increasing power, with representative traces, spectrograms and band power. Data: `Fig3/data/Sin_vs_pulse_stim_raw_data/`.
+- [`Fig3/Fig3G-M.ipynb`](Fig3/Fig3G-M.ipynb): low-power 4 Hz sinusoidal stimulation of PL in 11 mice, with mean mPFC ΔF/F (G), total inter-regional correlation (H) and PL–VTA correlation in two groups (L, M). Data: `Fig3/data/Low-power_sin_stim_PL_4hz_raw_data/`.
+- [`Fig4/Fig4D-K/Fig4D-K.ipynb`](Fig4/Fig4D-K/Fig4D-K.ipynb): PL and BNST activity during novel-object investigation in four mice, with an example trace (D), mean response (E), heatmaps grouped by mouse (F), phase-averaged responses (G), rise time (H, I) and PL–BNST cross-correlation lag (J, K). Data: `Fig4/Fig4D-K/data/`.
 
+Details of the analysis and outputs are in [`Fig3/README.md`](Fig3/README.md) and [`Fig4/Fig4D-K/README.md`](Fig4/Fig4D-K/README.md).
+
+## Usage
+
+Install the dependencies:
+
+```bash
+pip install -r Fig3/requirements.txt
+```
+
+Run each notebook from its own folder, for example:
+
+```bash
+cd Fig4/Fig4D-K
+python -m nbconvert --to notebook --execute --inplace Fig4D-K.ipynb
+```
+
+Figures and intermediate plotting data are written next to each notebook: `Fig1F/Fig1f_event_average/`, `Fig3/Fig3_results/` and `Fig4/Fig4D-K/Fig4DK_results/`.
